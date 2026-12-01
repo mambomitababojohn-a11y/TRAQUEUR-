@@ -1,18 +1,17 @@
 name: Capture Pre-Match BetPawa 00h00 EAT
 
 on:
-  schedule:
+    schedule:
   – cron: '0 21 * * *'
-  
   workflow_dispatch: {}
 
 permissions:
-  contents: write
+    contents: write
 
 jobs:
-  capture-odds:
-    runs-on: ubuntu-latest
-    steps:
+    capture-odds:
+      runs-on: ubuntu-latest
+      steps:
       - name: Recuperer le depot
         uses: actions/checkout@v4
 
