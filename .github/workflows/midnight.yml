@@ -1,0 +1,39 @@
+name: Capture Pre-Match BetPawa 00h00 EAT
+
+on:
+  schedule:
+  – cron: '0 21 * * *'
+  
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  capture-odds:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Recuperer le depot
+        uses: actions/checkout@v4
+
+      - name: Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Installer les dependances
+        run: pip install requests
+
+      - name: Lancer la capture nocturne (50 matchs max)
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+        run: python capture.py
+
+      - name: Sauvegarder les archives dans le depot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --staged --quiet || git commit -m "Archive pre-match 00h00 EAT"
+          git push
+          
